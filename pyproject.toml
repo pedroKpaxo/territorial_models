@@ -1,0 +1,23 @@
+[project]
+name = "territorial_models"
+version = "0.1.0"
+description = "Library with shared modules for geographic locations"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "geopandas>=1.1.2",
+    "motor>=3.7.1",
+    "pydantic>=2.12.5",
+    "shapely>=2.1.2",
+]
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.setuptools.packages.find]
+where = ["territorial_models"]
+
+
+[tool.uv.build-backend]
+module-name = "territorial_models"
+namespace = true
