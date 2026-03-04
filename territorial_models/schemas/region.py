@@ -1,7 +1,7 @@
 from .base import TimeStampedModel
 from pydantic import Field
 
-from .state_city_tags import BrazilianStateRegionTag
+from .state_city_tags import BrazilianStateCapitalTag, BrazilianCityTag
 
 
 class BrazilianRegion(TimeStampedModel):
@@ -10,4 +10,9 @@ class BrazilianRegion(TimeStampedModel):
     """
 
     name: str = Field(description="Name of the region")
-    states: list[BrazilianStateRegionTag] = Field(description="List of states in the region")
+    states: list[BrazilianStateCapitalTag] = Field(
+        description="List of states in the region"
+    )
+    major_cities: list[BrazilianCityTag] = Field(
+        description="List of major cities in the region, for quick reference"
+    )
