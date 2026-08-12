@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-from typing import Optional
-
 from pydantic import AliasChoices, BaseModel, Field, field_validator, model_validator
 
 from .base import GeoPoint, HasId, TimeStampedModel
@@ -44,13 +42,13 @@ class BrazilianPlace(TimeStampedModel):
         description="Google Place ID (ChIJ...)",
     )
 
-    name: Optional[str] = Field(
+    name: str | None = Field(
         default=None,
         alias=AliasChoices("name", "displayName"),
         description="Place name",
     )
 
-    address: Optional[str] = Field(
+    address: str | None = Field(
         default=None,
         alias=AliasChoices("address", "formattedAddress", "formatted_address"),
         description="Formatted address",
@@ -62,7 +60,7 @@ class BrazilianPlace(TimeStampedModel):
         description="Google place types",
     )
 
-    rating: Optional[float] = Field(
+    rating: float | None = Field(
         default=None,
         alias=AliasChoices("rating"),
         description="Average rating",
@@ -70,32 +68,32 @@ class BrazilianPlace(TimeStampedModel):
         le=5.0,
     )
 
-    user_rating_count: Optional[int] = Field(
+    user_rating_count: int | None = Field(
         default=None,
         alias=AliasChoices("userRatingCount", "user_rating_count"),
         description="Number of user ratings",
         ge=0,
     )
 
-    google_maps_uri: Optional[str] = Field(
+    google_maps_uri: str | None = Field(
         default=None,
         alias=AliasChoices("googleMapsUri", "google_maps_uri"),
         description="Google Maps URL",
     )
 
-    website_uri: Optional[str] = Field(
+    website_uri: str | None = Field(
         default=None,
         alias=AliasChoices("websiteUri", "website_uri"),
         description="Website URL",
     )
 
-    business_status: Optional[str] = Field(
+    business_status: str | None = Field(
         default=None,
         alias=AliasChoices("businessStatus", "business_status"),
         description="Business status enum as string",
     )
 
-    location: Optional[GeoPoint] = Field(
+    location: GeoPoint | None = Field(
         default=None,
         alias=AliasChoices("location"),
         description="GeoJSON point for Mongo 2dsphere index, with coordinates [lng, lat]",
@@ -106,34 +104,34 @@ class BrazilianPlace(TimeStampedModel):
     )
 
     # Link back to city
-    city_code: Optional[str] = Field(
+    city_code: str | None = Field(
         default=None,
         alias=AliasChoices("cityCode", "city_code", "city.code"),
         description="IBGE city code",
     )
-    city_name: Optional[str] = Field(
+    city_name: str | None = Field(
         default=None,
         alias=AliasChoices("cityName", "city_name", "city.name"),
         description="City name",
     )
-    state_code: Optional[str] = Field(
+    state_code: str | None = Field(
         default=None,
         alias=AliasChoices("stateCode", "state_code", "city.state_code"),
         description="State code, e.g. SP",
     )
 
-    category: Optional[str] = Field(
+    category: str | None = Field(
         default=None,
         alias=AliasChoices("category"),
         description="Your internal category tag (nearby, beach_seed, ...)",
     )
-    source: Optional[str] = Field(
+    source: str | None = Field(
         default=None,
         alias=AliasChoices("source"),
         description="Source identifier (google_places_new_nearby, ...)",
     )
 
-    seed: Optional[PlaceSeed] = Field(
+    seed: PlaceSeed | None = Field(
         default=None,
         alias=AliasChoices("seed"),
         description="Optional seed metadata when ingested by seed list",
@@ -169,12 +167,13 @@ class BrazilianBeachPlace(BrazilianPlace):
     )
 
     @model_validator(mode="after")
-    def enforce_beach_type(self) -> "BrazilianBeachPlace":
+    def enforce_beach_type(self) -> BrazilianBeachPlace:
         # Must contain 'beach' OR 'natural_feature'
         allowed = {"beach", "natural_feature"}
         if not set(self.types or []).intersection(allowed):
             raise ValueError(
-                f"BrazilianBeachPlace requires types to include one of {sorted(allowed)}; got={self.types}"
+                f"BrazilianBeachPlace requires types to include one of "
+                f"{sorted(allowed)}; got={self.types}"
             )
         return self
 
@@ -184,8 +183,8 @@ class BrazilianBeachPlace(BrazilianPlace):
 # (matches what you build from the Google response)
 # ----------------------------
 class PlaceLocationLatLng(BaseModel):
-    lat: Optional[float] = None
-    lng: Optional[float] = None
+    lat: float | None = None
+    lng: float | None = None
 
 
 class PlaceTypedDictLike(BaseModel):
@@ -202,15 +201,15 @@ class PlaceTypedDictLike(BaseModel):
     """
 
     id: str
-    name: Optional[str] = None
-    address: Optional[str] = None
+    name: str | None = None
+    address: str | None = None
     types: list[str] = Field(default_factory=list)
     location: PlaceLocationLatLng = Field(default_factory=PlaceLocationLatLng)
-    rating: Optional[float] = None
-    userRatingCount: Optional[int] = None
-    googleMapsUri: Optional[str] = None
-    websiteUri: Optional[str] = None
-    businessStatus: Optional[str] = None
+    rating: float | None = None
+    userRatingCount: int | None = None
+    googleMapsUri: str | None = None
+    websiteUri: str | None = None
+    businessStatus: str | None = None
 
     @field_validator("types")
     @classmethod
@@ -227,7 +226,7 @@ class PlaceTypedDictLike(BaseModel):
 
 class BeachTypedDictLike(PlaceTypedDictLike):
     @model_validator(mode="after")
-    def enforce_beach_type(self) -> "BeachTypedDictLike":
+    def enforce_beach_type(self) -> BeachTypedDictLike:
         allowed = {"beach", "natural_feature"}
         if not set(self.types or []).intersection(allowed):
             raise ValueError(
@@ -241,8 +240,8 @@ class BrazilianPlaceRead(HasId):
         alias=AliasChoices("googlePlaceId", "google_place_id", "place_id", "id"),
         description="Google Place ID (ChIJ...)",
     )
-    name: Optional[str] = None
-    city_name: Optional[str] = Field(
+    name: str | None = None
+    city_name: str | None = Field(
         default=None,
         alias=AliasChoices("cityName", "city_name", "city.name"),
         description="City name",
@@ -262,5 +261,5 @@ class CityPlacesGroup(BaseModel):
 
 class StatePlacesResponse(BaseModel):
     byCity: bool = False
-    places: Optional[list[BrazilianPlaceRead]] = None
-    cities: Optional[list[CityPlacesGroup]] = None
+    places: list[BrazilianPlaceRead] | None = None
+    cities: list[CityPlacesGroup] | None = None

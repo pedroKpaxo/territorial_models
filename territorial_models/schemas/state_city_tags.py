@@ -1,4 +1,3 @@
-from typing import Optional
 from enum import Enum
 
 from pydantic import BaseModel, Field
@@ -30,7 +29,7 @@ class BrazilianCityTag(BaseModel):
 
     code: str = Field(description="City code")
     name: str = Field(description="City name")
-    tier: Optional[CityTierEnum] = Field(
+    tier: CityTierEnum | None = Field(
         None,
         description="City tier based on population and economic indicators (1, 2, 3, ...)",
     )

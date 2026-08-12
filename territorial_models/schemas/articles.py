@@ -1,6 +1,8 @@
-from pydantic import Field
-from .base import TimeStampedModel
 from enum import Enum
+
+from pydantic import Field
+
+from .base import TimeStampedModel
 
 
 class ArticleStatus(str, Enum):

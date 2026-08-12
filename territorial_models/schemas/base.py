@@ -1,6 +1,5 @@
 from datetime import datetime
-from typing import Annotated, Optional
-from typing_extensions import Literal
+from typing import Annotated, Literal
 
 from bson import ObjectId
 from pydantic import (
@@ -22,7 +21,7 @@ class HasId(BaseModel):
     A abstract model to handle MongoDB responses
     """
 
-    id: Optional[PyObjectId] = Field(None, alias="_id")
+    id: PyObjectId | None = Field(None, alias="_id")
 
     model_config = {
         "arbitrary_types_allowed": True,
@@ -45,7 +44,7 @@ class TimeStampedModel(HasId):
 
     created_at: datetime = Field(default_factory=utc_now)
     updated_at: datetime = Field(default_factory=utc_now)
-    deleted_at: Optional[datetime] = Field(
+    deleted_at: datetime | None = Field(
         default=None, description="Soft delete timestamp"
     )
 

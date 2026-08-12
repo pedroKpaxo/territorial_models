@@ -1,5 +1,4 @@
 from enum import Enum
-from typing import List, Optional
 
 from pydantic import BaseModel, Field, HttpUrl, field_validator
 
@@ -22,15 +21,13 @@ class Link(TimeStampedModel):
     """
 
     url: HttpUrl = Field(..., description="Link to a website or asset.")
-    category: LinkCategory = Field(
-        ..., description="Category of the link", max_digits=15
-    )
-    description: Optional[str] = Field(
-        None, description="A short description of the field", max_digits=150
+    category: LinkCategory = Field(..., description="Category of the link")
+    description: str | None = Field(
+        None, description="A short description of the field", max_length=150
     )
 
 
-LinksList = List[Link]
+LinksList = list[Link]
 
 
 class Links(BaseModel):
@@ -50,7 +47,7 @@ class SocialLink(Link):
     """
 
     category: LinkCategory = LinkCategory.SOCIAL
-    network_name: Optional[str] = Field(
+    network_name: str | None = Field(
         None, description="Name of the social network name", examples="Instagram"
     )
 
@@ -81,7 +78,7 @@ class SocialProfiles(BaseModel):
     Schema to hold the social profiles of an user or company.
     """
 
-    links: List[SocialLink] = Field(None, description="List of social profile links")
+    links: list[SocialLink] = Field(None, description="List of social profile links")
 
 
 class RSSLinks(BaseModel):
@@ -89,4 +86,4 @@ class RSSLinks(BaseModel):
     Schema to handle several RSS links
     """
 
-    links: List[RSSLink] = Field(None, description="List of rss related to the model")
+    links: list[RSSLink] = Field(None, description="List of rss related to the model")

@@ -1,7 +1,7 @@
-from .base import TimeStampedModel
 from pydantic import Field
 
-from .state_city_tags import BrazilianStateCapitalTag, BrazilianCityTag
+from .base import TimeStampedModel
+from .state_city_tags import BrazilianCityTag, BrazilianStateCapitalTag
 
 
 class BrazilianRegion(TimeStampedModel):
