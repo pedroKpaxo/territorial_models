@@ -1,26 +1,26 @@
-from typing import List, Optional
+
+from pydantic import Field, HttpUrl, model_validator
 
 from .abstract_user import AbstractUser
 from .base import TimeStampedModel
-from pydantic import Field, HttpUrl, model_validator
 
 
 class UserProfileModel(TimeStampedModel):
-    bio: Optional[str] = Field(
+    bio: str | None = Field(
         None, max_length=300, description="Short bio of the user"
     )
-    profile_picture_url: Optional[HttpUrl] = Field(
+    profile_picture_url: HttpUrl | None = Field(
         None, description="URL to the user's profile picture"
     )
-    social_links: Optional[List[HttpUrl]] = Field(
+    social_links: list[HttpUrl] | None = Field(
         None, description="List of user's social media profile links"
     )
-    city: Optional[str] = Field(None, description="User's city")
-    preferred_language: Optional[str] = Field(
+    city: str | None = Field(None, description="User's city")
+    preferred_language: str | None = Field(
         None, description="User's preferred language"
     )
-    timezone: Optional[str] = Field(None, description="User's timezone")
-    settings: Optional[dict] = Field(
+    timezone: str | None = Field(None, description="User's timezone")
+    settings: dict | None = Field(
         default_factory=dict,
         description="User's customizable settings, such as theme preferences",
     )

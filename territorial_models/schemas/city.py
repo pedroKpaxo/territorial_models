@@ -1,8 +1,7 @@
-from typing import Optional
 
-from .base import BaseGeometricModel, TimeStampedModel
 from pydantic import AliasChoices, Field
 
+from .base import BaseGeometricModel, TimeStampedModel
 from .state_city_tags import BrazilianStateTag
 
 
@@ -18,9 +17,9 @@ class BrazilianCity(TimeStampedModel):
         alias=AliasChoices("name", "NM_MUNICIPIO"), description="City name"
     )
     state: BrazilianStateTag = Field(..., description="Identifier of the state;")
-    short_description: Optional[str] = Field(None, description="Short description")
-    is_capital: Optional[bool] = Field(False, description="Is capital of the state.")
-    population: Optional[int] = Field(False, description="Population of the city")
+    short_description: str | None = Field(None, description="Short description")
+    is_capital: bool | None = Field(False, description="Is capital of the state.")
+    population: int | None = Field(False, description="Population of the city")
 
 
 class BrazilianCityGeometry(BaseGeometricModel, BrazilianCity):
@@ -33,4 +32,4 @@ class BrazilianCityResponse(BrazilianCity):
     A model to handle the response of the city endpoints, with the geometry as an optional field.
     """
 
-    geometry: Optional[dict] = Field(None, description="Geometry of the city")
+    geometry: dict | None = Field(None, description="Geometry of the city")
